@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>⚠️ СИСТЕМА ЗАБЛОКИРОВАНА ⚠️</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: black;
+            color: red;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            text-align: center;
+            overflow: hidden;
+        }
+        .container {
+            padding: 20px;
+            max-width: 90%;
+        }
+        h1 { font-size: 2em; margin-bottom: 20px; }
+        p { font-size: 1.2em; margin-bottom: 30px; }
+        input {
+            font-size: 1.5em;
+            padding: 10px;
+            width: 80%;
+            max-width: 200px;
+            text-align: center;
+            background-color: #111;
+            color: lime;
+            border: 2px solid lime;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        button {
+            font-size: 1.2em;
+            padding: 10px 20px;
+            background-color: darkred;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        #error { color: yellow; margin-top: 20px; font-weight: bold; }
+        #progress { color: gray; margin-top: 30px; font-size: 1em; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>⚠️ СИСТЕМА ЗАБЛОКИРОВАНА ⚠️</h1>
+    <p>Ваш компьютер/телефон заражен вирусом.<br>Все файлы зашифрованы.</p>
+    <p>Для разблокировки введите секретный код:</p>
+    
+    <input type="text" id="codeInput" placeholder="****" autocomplete="off">
+    <br>
+    <button onclick="checkCode()">ПРОВЕРИТЬ КОД</button>
+    
+    <div id="error"></div>
+    <div id="progress">Удаление файлов: 0%</div>
+</div>
+
+<script>
+    // Фейковый прогресс-бар удаления файлов
+    let progress = 0;
+    let progressInterval = setInterval(() => {
+        if (progress < 100) {
+            progress += Math.floor(Math.random() * 5) + 1;
+            if (progress > 100) progress = 100;
+            document.getElementById('progress').innerText = "Удаление файлов: " + progress + "%";
+        } else {
+            document.getElementById('progress').innerText = "Файлы удалены. Система нестабильна.";
+            document.getElementById('progress').style.color = "red";
+            clearInterval(progressInterval);
+        }
+    }, 500);
+
+    // Проверка кода
+    function checkCode() {
+        const code = document.getElementById('codeInput').value;
+        const errorDiv = document.getElementById('error');
+
+        if (code === "123") {
+            // Правильный код
+            document.body.innerHTML = "<h1>ШУТКА! 😂</h1><p>Твой девайс в порядке. Ничего не удалено.</p>";
+            // Чтобы выйти, просто закрой вкладку
+        } else {
+            // Неправильный код
+            errorDiv.innerText = "НЕВЕРНЫЙ КОД! Попробуйте еще раз.";
+            
+            // Визуальный эффект тряски
+            document.body.style.transform = "translate(10px, 10px)";
+            setTimeout(() => { document.body.style.transform = "translate(0, 0)"; }, 100);
+            setTimeout(() => { document.body.style.transform = "translate(-10px, -10px)"; }, 200);
+            setTimeout(() => { document.body.style.transform = "translate(0, 0)"; }, 300);
+
+            // Звук сирены (работает на ПК и многих телефонах)
+            try {
+                const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                const oscillator = audioCtx.createOscillator();
+                oscillator.type = 'sawtooth';
+                oscillator.frequency.setValueAtTime(1000, audioCtx.currentTime);
+                oscillator.frequency.setValueAtTime(1500, audioCtx.currentTime + 0.2);
+                oscillator.connect(audioCtx.destination);
+                oscillator.start();
+                oscillator.stop(audioCtx.currentTime + 0.4);
+            } catch (e) {
+                console.log("Аудио не поддерживается");
+            }
+        }
+    }
+</script>
+
+</body>
+</html>
